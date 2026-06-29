@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section class="container">
+        <aside>
+
+            <div class="logo">
+                <i class="ri-stack-fill"></i>
+                <div>
+                    <h2>FinTrack Pro</h2>
+                    <p>Enterprise Finance</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#" class="active">
+                    <i class="ri-dashboard-fill"></i>
+                    Dashboard
+                </a>
+
+                <a href="../setting/index.html">
+                    <i class="ri-settings-3-fill"></i>
+                    Settings
+                </a>
+            </nav>
+
+            <button class="add-btn" id="sidebarAddBtn">
+                <i class="ri-add-line"></i>
+                Add Transaction
+            </button>
+
+        </aside>
+
+        <div class="content">
+            <header>
+
+                <button id="menuBtn" class="menu-btn">
+                    <i class="ri-menu-line"></i>
+                </button>
+
+                <div class="header-left">
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+
+                <div class="header-right">
+                    <button id="themeToggle" class="theme-btn">
+                        <i class="ri-moon-line"></i>
+                    </button>
+
+                    <div class="notification-wrapper">
+
+                        <button class="notification" id="notificationBtn">
+                            <i class="ri-notification-3-line"></i>
+                            <span class="notification-count" id="notificationCount">0</span>
+                        </button>
+
+                        <div class="notification-dropdown" id="notificationDropdown">
+
+                            <div class="notification-header">
+                                <h3>Notifications</h3>
+                                <button id="clearNotifications">Clear All</button>
+                            </div>
+
+                            <div id="notificationList">
+                                <p class="empty">No Notifications</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="profile">
+
+                        <div class="profile-info">
+                            <h4 id="username"></h4>
+                            <span>Premium User</span>
+                        </div>
+
+                        <div class="avatar">
+                            M
+                        </div>
+
+                    </div>
+
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="ri-logout-box-r-line"></i>
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+            <main>
+                <section class="overview">
+
+                    <div class="title">
+                        <h2>Financial Overview</h2>
+                        <p>Track your financial health at a glance</p>
+                    </div>
+
+                    <div class="cards">
+
+                        <div class="card balance">
+
+                            <div class="icon">
+                                <i class="ri-wallet-3-line"></i>
+                            </div>
+
+                            <h4>Current Balance</h4>
+
+                            <h2 id="balance">$0.00</h2>
+
+                            <span>Updated just now</span>
+
+                        </div>
+
+                        <div class="card income">
+
+                            <div class="icon">
+                                <i class="ri-arrow-up-circle-line"></i>
+                            </div>
+
+                            <h4>Total Income</h4>
+
+                            <h2 id="income">$0.00</h2>
+
+                            <span>+0%</span>
+
+                        </div>
+
+                        <div class="card expense">
+
+                            <div class="icon">
+                                <i class="ri-arrow-down-circle-line"></i>
+                            </div>
+
+                            <h4>Total Expenses</h4>
+
+                            <h2 id="expense">$0.00</h2>
+
+                            <span>0 Transactions</span>
+
+                        </div>
+
+                        <div class="card savings">
+
+                            <div class="icon">
+                                <i class="ri-bank-card-line"></i>
+                            </div>
+
+                            <h4>Savings</h4>
+
+                            <h2 id="savings">$0.00</h2>
+
+                            <span>Keep Growing 🚀</span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+                <section class="analytics">
+
+                    <!-- Chart -->
+                    <div class="chart-card">
+
+                        <div class="card-header">
+                            <div>
+                                <h3>Cash Flow</h3>
+                                <p>Income vs Expenses over time</p>
+                            </div>
+
+                            <select id="filter">
+                                <option>This Month</option>
+                                <option>Last Month</option>
+                                <option>This Year</option>
+                            </select>
+                        </div>
+
+                        <canvas id="cashFlowChart"></canvas>
+
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-card">
+
+                        <h3>Quick Actions</h3>
+
+                        <button class="action-btn" id="exportDataBtn">
+                            <i class="ri-download-2-line"></i>
+                            Export Data
+                        </button>
+
+                        <button class="action-btn" id="resetDataBtn">
+                            <i class="ri-refresh-line"></i>
+                            Reset Data
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <section class="transactions">
+
+                    <div class="transaction-header">
+
+                        <div>
+                            <h2>Recent Transactions</h2>
+                            <p>Your latest financial activities</p>
+                        </div>
+
+
+                        <div class="transaction-actions">
+
+                            <input type="text" id="searchInput" placeholder="Search transaction...">
+
+                            <select id="filterType">
+                                <option value="All">All</option>
+                                <option value="Income">Income</option>
+                                <option value="Expense">Expense</option>
+                            </select>
+
+                            <button id="exportExcel">
+                                <i class="ri-file-excel-2-line"></i>
+                                Export Excel
+                            </button>
+
+                            <button id="addTransaction">
+                                <i class="ri-add-line"></i>
+                                Add Transaction
+                            </button>
+
+                        </div>
+
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+
+                                </tr>
+                            </thead>
+
+                            <tbody id="transactionBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Transaction Modal -->
+
+                <div class="modal" id="transactionModal">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h2>Add Transaction</h2>
+
+                            <button id="closeModal">
+                                <i class="ri-close-line"></i>
+                            </button>
+
+                        </div>
+
+                        <form id="transactionForm">
+
+                            <div class="input-group">
+                                <label>Title</label>
+                                <input type="text" id="title" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Amount</label>
+                                <input type="number" id="amount" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Category</label>
+
+                                <select id="category">
+
+                                    <option>Salary</option>
+                                    <option>Food</option>
+                                    <option>Shopping</option>
+                                    <option>Entertainment</option>
+                                    <option>Transport</option>
+                                    <option>Health</option>
+                                    <option>Other</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="input-group">
+
+                                <label>Type</label>
+
+                                <select id="type">
+
+                                    <option>Income</option>
+                                    <option>Expense</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="input-group">
+
+                                <label>Date</label>
+
+                                <input type="date" id="date" required>
+
+                            </div>
+
+                            <button class="save-btn" id="saveBtn">
+                                Save Transaction
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/chart.js"></script>
+    <script src="../js/transaction.js"></script>
+    <script src="../js/notification.js"></script>
+</body>
+
+</html>

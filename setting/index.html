@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setting</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../dashboard/style.css">
+</head>
+
+<body>
+    <section class="container">
+        <aside>
+
+            <div class="logo">
+                <i class="ri-stack-fill"></i>
+                <div>
+                    <h2>FinTrack Pro</h2>
+                    <p>Enterprise Finance</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="../dashboard/index.html">
+                    <i class="ri-dashboard-fill"></i>
+                    Dashboard
+                </a>
+
+                <a href="../setting/index.html">
+                    <i class="ri-settings-3-fill"></i>
+                    Settings
+                </a>
+            </nav>
+
+        </aside>
+        <div class="content">
+            <header>
+
+                <button id="menuBtn" class="menu-btn">
+                    <i class="ri-menu-line"></i>
+                </button>
+
+                <div class="header-left">
+                    <h2>Settings</h2>
+                    <p>Manage your profile and application preferences.</p>
+                </div>
+
+                <div class="header-right">
+                    <button id="themeToggle" class="theme-btn">
+                        <i class="ri-moon-line"></i>
+                    </button>
+
+                    <button class="notification">
+                        <i class="ri-notification-3-line"></i>
+                    </button>
+
+                    <div class="profile">
+
+                        <div class="profile-info">
+                            <h4 id="username"></h4>
+                            <span>Premium User</span>
+                        </div>
+
+                        <div class="avatar">
+                            M
+                        </div>
+
+                    </div>
+
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="ri-logout-box-r-line"></i>
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+            <main>
+
+                <section class="settings-page">
+
+                    <div class="page-title">
+                        <h1>Settings</h1>
+                        <p>Manage your account profile and app formatting.</p>
+                    </div>
+
+                    <div class="settings-card">
+
+                        <h2>Profile Details</h2>
+
+                        <form id="settingsForm">
+
+                            <div class="form-grid">
+
+                                <div class="input-group">
+
+                                    <label>Full Name</label>
+
+                                    <input type="text" id="fullName" placeholder="Enter your name">
+
+                                </div>
+
+                                <div class="input-group">
+
+                                    <label>Primary Currency</label>
+
+                                    <select id="currency">
+
+                                        <option value="INR">INR (₹)</option>
+
+                                        <option value="USD">USD ($)</option>
+
+                                        <option value="EUR">EUR (€)</option>
+
+                                        <option value="GBP">GBP (£)</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit" class="save-btn">
+                                Save Changes
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+            </main>
+        </div>
+    </section>
+    <script src="../js/common.js"></script>
+    <script src="../js/settings.js"></script>
+</body>
+
+</html>
